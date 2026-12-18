@@ -48,6 +48,17 @@ input, select {
     color: #fff;
 }
 
+.top__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.top__logo {
+    height: 56px;
+    width: auto;
+}
+
 .top h1 {
     font-size: 22px;
 }
