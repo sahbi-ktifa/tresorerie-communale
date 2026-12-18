@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trésorerie communale — maquette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+    <div>
+        <h1>Trésorerie communale</h1>
+        <p class="top__sub">Solde au Trésor projeté à partir des échéances, des engagements, des mandats et des titres.</p>
+    </div>
+    <span class="badge">Maquette · données fictives</span>
+</header>
+
+<main>
+    <section class="cards" id="cards"></section>
+
+    <section class="panel">
+        <div class="panel__head">
+            <h2>Solde projeté, jour par jour</h2>
+            <p class="legend"><span class="legend__line"></span>Solde <span class="legend__seuil"></span>Seuil d’alerte</p>
+        </div>
+        <div id="chart" class="chart"></div>
+    </section>
+
+    <nav class="tabs">
+        <button type="button" class="tab tab--active" data-tab="semaines">Semaine par semaine</button>
+        <button type="button" class="tab" data-tab="mouvements">Mouvements à venir</button>
+        <button type="button" class="tab" data-tab="operations">Engagements, mandats, titres</button>
+        <button type="button" class="tab" data-tab="recurrentes">Échéances récurrentes</button>
+        <button type="button" class="tab" data-tab="parametres">Paramètres</button>
+    </nav>
+
+    <section class="panel" data-panel="semaines">
+        <table class="table">
+            <thead><tr><th>Semaine du</th><th class="num">Entrées</th><th class="num">Sorties</th><th class="num">Point bas</th><th class="num">Solde en fin de semaine</th></tr></thead>
+            <tbody id="weeks"></tbody>
+        </table>
+    </section>
+
+    <section class="panel" data-panel="mouvements" hidden>
+        <table class="table">
+            <thead><tr><th>Date</th><th>Libellé</th><th>Origine</th><th class="num">Montant</th><th class="num">Solde du jour</th></tr></thead>
+            <tbody id="movements"></tbody>
+        </table>
+    </section>
+
+    <section class="panel" data-panel="operations" hidden>
+        <p class="help">
+            La date du mouvement de caisse est calculée avec les délais des paramètres : engagement, puis mandat, puis paiement
+            par le comptable ; titre, puis encaissement. Une pièce dont la date calculée est déjà passée est comptée en retard,
+            le lendemain du solde connu.
+        </p>
+        <div class="import">
+            <label class="button">Importer un CSV de pièces<input type="file" id="import-csv" accept=".csv,text/csv" hidden></label>
+            <a href="exemple-import.csv" download>Télécharger un fichier d’exemple</a>
+            <span class="help">Colonnes : type (engagement, mandat, titre), date, libelle, tiers, montant. N’importez que les pièces
+                pas encore payées ou encaissées. Un nouvel import remplace le précédent ; les lignes saisies à la main restent.</span>
+            <p id="import-result" class="import__result"></p>
+        </div>
+        <table class="table table--edit">
+            <thead><tr><th>Type</th><th>Date de la pièce</th><th>Libellé</th><th>Tiers</th><th class="num">Montant</th><th>Mouvement de caisse prévu</th><th></th></tr></thead>
+            <tbody id="operations"></tbody>
+        </table>
+        <button type="button" id="add-operation">Ajouter une opération</button>
+    </section>
+
+    <section class="panel" data-panel="recurrentes" hidden>
+        <p class="help">Paie, charges sociales, emprunts, contrats, mais aussi recettes régulières : douzièmes de fiscalité, DGF, loyers.</p>
+        <table class="table table--edit">
+            <thead><tr><th>Libellé</th><th>Sens</th><th class="num">Montant</th><th>Jour du mois</th><th>Fréquence</th><th>À partir de</th><th>Jusqu’à</th><th></th></tr></thead>
+            <tbody id="recurrentes"></tbody>
+        </table>
+        <button type="button" id="add-recurrente">Ajouter une échéance</button>
+    </section>
+
+    <section class="panel" data-panel="parametres" hidden>
+        <form id="settings" class="settings">
+            <label>Solde du compte au Trésor (€)<input type="number" name="solde" step="1"></label>
+            <label>Connu à la date du<input type="date" name="soldeDate"></label>
+            <label>Seuil d’alerte (€)<input type="number" name="seuil" step="1000"></label>
+            <label>Période projetée (semaines)<input type="number" name="semaines" min="4" max="104"></label>
+            <label>Délai de l’engagement au mandat (jours)<input type="number" name="delaiMandatement" min="0"></label>
+            <label>Délai du mandat au paiement par le comptable (jours)<input type="number" name="delaiPaiement" min="0"></label>
+            <label>Délai du titre à l’encaissement (jours)<input type="number" name="delaiEncaissement" min="0"></label>
+        </form>
+    </section>
+</main>
+
+<footer class="foot">
+    <button type="button" id="export">Exporter les données</button>
+    <label class="button">Importer des données<input type="file" id="import-json" accept=".json,application/json" hidden></label>
+    <button type="button" id="demo">Revenir aux données d’exemple</button>
+    <span class="help">Les données restent dans ce navigateur.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
